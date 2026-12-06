@@ -95,7 +95,6 @@ python -m uvicorn app:app --app-dir astrotrack/Site/backend --host 127.0.0.1 --p
 
 Accès locaux une fois lancé :
 - **Application Web** : http://127.0.0.1:8000
-- **Documentation API (Swagger)** : http://127.0.0.1:8000/docs
 
 ### Lancer les tests automatisés (API + PostgreSQL + RLS)
 ```bash
