@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AstroTrack — Observatoire Analytique</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="page-root">
+    <section id="stats-kpis" class="kpi-grid"></section>
+
+    <section class="two-col" style="margin-bottom: 24px;">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Répartition par statut (hors brouillons)</h2>
+        </div>
+        <div id="stats-statuts" style="display:flex; flex-direction:column; gap:14px;"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Observations par corps céleste</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Objet</th>
+                <th>Type</th>
+                <th>Total</th>
+                <th>Validées</th>
+                <th>Moyenne</th>
+              </tr>
+            </thead>
+            <tbody id="stats-objets-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Classement Astronomes Amateurs</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Astronome</th>
+                <th>Publiées</th>
+                <th>Validées</th>
+                <th>Moyenne</th>
+                <th>Réputation</th>
+              </tr>
+            </thead>
+            <tbody id="rank-amateurs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Classement Chercheurs Évaluateurs</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Chercheur</th>
+                <th>Affiliation</th>
+                <th>Évaluations</th>
+                <th>Réputation</th>
+              </tr>
+            </thead>
+            <tbody id="rank-chercheurs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/statistiques.js"></script>
+</body>
+</html>

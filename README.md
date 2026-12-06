@@ -1,10 +1,10 @@
 # AstroTrack 
 
-AstroTrack est une plateforme qui met en relation des **Astronomes Amateurs** et des **Chercheurs Scientifiques**.
+AstroTrack est une plateforme qui met en relation des Astronomes Amateurs et des **Chercheurs Scientifiques**.
 
 ---
 
-## Architecture du projet
+## Architecture du dépôt
 
 ```text
 .
@@ -88,6 +88,7 @@ python -m uvicorn app:app --app-dir astrotrack/Site/backend --host 127.0.0.1 --p
 
 Accès locaux une fois lancé :
 - **Application Web** : http://127.0.0.1:8000
+- **Documentation API (Swagger)** : http://127.0.0.1:8000/docs
 
 ### Lancer les tests automatisés (API + PostgreSQL + RLS)
 ```bash
@@ -113,4 +114,4 @@ L'interface permet de basculer directement d'un profil à l'autre (sélecteur de
 
 ## 5. Mention sur l'utilisation d'outils d'IA
 
-Une assistance par IA a été utilisée pour développer l'interface web (HTML/CSS/JS), la mise en place des routes FastAPI, la vidéo, les scripts permettant de générer les datas et des tests automatisés et enfin le README. La conception de la base de données (MLD/MCD), les scripts SQL (`01` à `07`), la politique de sécurité (rôles, RLS, etc) ainsi que les requêtes SQL présentes dans la couche DAO ont été conçus par les membres du groupe.
+Une assistance par IA a été utilisée pour développer l'interface web (HTML/CSS/JS) et la mise en place des routes FastAPI. La conception de la base de données (MCD/MLD 3FN), les scripts SQL (`01` à `07`), la politique de sécurité (rôles, `NOINHERIT`, RLS) ainsi que les requêtes SQL présentes dans la couche DAO ont été conçus, revus et testés par les membres du groupe.

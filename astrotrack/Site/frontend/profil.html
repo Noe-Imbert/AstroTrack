@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AstroTrack — Mon Profil</title>
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+  <div id="page-root">
+    <section id="profil-hero" class="ig-profile-header"></section>
+
+    <div id="profil-tabs" class="ig-tabs" role="tablist">
+      <button class="ig-tab active" type="button" data-tab="posts">▦ Publications</button>
+      <button class="ig-tab" type="button" data-tab="drafts">📝 Brouillons (RLS)</button>
+      <button class="ig-tab" type="button" data-tab="evals">🧪 Évaluations</button>
+    </div>
+
+    <section id="profil-tab-content"></section>
+
+    <div id="profil-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card">
+        <div class="panel-header">
+          <h2 id="profil-modal-title" class="panel-title">Publication</h2>
+          <button id="profil-modal-close" class="btn btn-ghost btn-sm" type="button">Fermer ✕</button>
+        </div>
+        <div id="profil-modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js?v=3"></script>
+  <script src="js/layout.js?v=3"></script>
+  <script src="js/profil.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AstroTrack — Explorateur</title>
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+  <div id="page-root">
+    <section class="filter-banner">
+      <div class="filter-banner-lead">Parcourez et filtrez les observations de la communauté</div>
+      <div class="filter-banner-row">
+        <div id="category-pills" class="category-pills" role="tablist" aria-label="Filtrer par catégorie d'objet céleste">
+          <button class="pill-btn active" type="button" data-type="">Toutes</button>
+          <button class="pill-btn" type="button" data-type="NEBULEUSE">Nébuleuses</button>
+          <button class="pill-btn" type="button" data-type="GALAXIE">Galaxies</button>
+          <button class="pill-btn" type="button" data-type="AMAS">Amas</button>
+          <button class="pill-btn" type="button" data-type="PLANETE">Planètes</button>
+        </div>
+
+        <div class="filter-group">
+          <label for="sort-select" style="color: var(--text-secondary); font-size: 13px;">Trier par :</label>
+          <select id="sort-select" class="select">
+            <option value="date_desc">Date (récent)</option>
+            <option value="score_desc">Score moyen</option>
+            <option value="expo_desc">Temps d'exposition</option>
+            <option value="bortle_asc">Ciel le plus pur (Bortle)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery-grid" class="masonry-gallery"></section>
+
+    <div id="obs-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card">
+        <div class="panel-header">
+          <h2 id="modal-title" class="panel-title">Détail de l'observation</h2>
+          <button id="modal-close" class="btn btn-ghost btn-sm" type="button">Fermer ✕</button>
+        </div>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js?v=3"></script>
+  <script src="js/layout.js?v=3"></script>
+  <script src="js/explorer.js?v=3"></script>
+</body>
+</html>

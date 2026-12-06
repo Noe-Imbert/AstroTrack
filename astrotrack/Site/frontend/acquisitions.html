@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AstroTrack — Mes Photos</title>
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+  <div id="page-root">
+    <section class="kpi-grid" id="acq-kpis"></section>
+
+    <section class="toolbar">
+      <div id="acq-status-pills" class="category-pills" role="tablist" aria-label="Filtrer mes photos par statut">
+        <button class="pill-btn active" type="button" data-statut="">Toutes</button>
+        <button class="pill-btn" type="button" data-statut="BROUILLON">Brouillons</button>
+        <button class="pill-btn" type="button" data-statut="SOUMISE">Soumises</button>
+        <button class="pill-btn" type="button" data-statut="VALIDEE">Validées</button>
+        <button class="pill-btn" type="button" data-statut="REJETEE">Rejetées</button>
+      </div>
+
+      <button id="btn-new-obs" class="btn btn-primary" type="button">+ Nouvelle publication</button>
+    </section>
+
+    <section id="my-obs-grid" class="masonry-gallery"></section>
+
+    <!-- Modale Formulaire (Création / Édition de brouillon) -->
+    <div id="obs-form-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card">
+        <div class="panel-header">
+          <h2 id="form-heading" class="panel-title">Nouvelle publication astrophotographique</h2>
+          <button id="obs-form-close" class="btn btn-ghost btn-sm" type="button">Fermer ✕</button>
+        </div>
+
+        <form id="obs-form">
+          <input type="hidden" id="obs-edit-id" value="">
+          <input type="hidden" id="obs-current-image" value="">
+
+          <div class="form-grid" style="margin-bottom: 14px;">
+            <div class="form-field" style="grid-column: 1 / -1;">
+              <label for="obs-titre">Titre de l'observation *</label>
+              <input id="obs-titre" class="input" type="text" required minlength="3" placeholder="Ex: M31 — Empilement LRGB 3h00">
+            </div>
+
+            <div class="form-field" style="grid-column: 1 / -1;">
+              <label for="obs-corps">Corps céleste *</label>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <select id="obs-corps" class="select" required style="flex:1;"></select>
+                <button id="btn-toggle-new-corps" class="btn btn-ghost btn-sm" type="button">+ Nouveau corps</button>
+              </div>
+            </div>
+
+            <!-- Panneau inline pour créer un nouveau corps céleste -->
+            <div id="new-corps-box" class="panel" style="grid-column: 1 / -1; display:none; padding:14px; background:var(--bg-input); border-color:var(--border-accent);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong style="font-size:13px; color:var(--accent-cyan);">Ajouter un nouveau corps céleste au catalogue</strong>
+                <button id="btn-cancel-new-corps" class="btn btn-ghost btn-sm" type="button">Annuler</button>
+              </div>
+              <div class="form-grid" style="gap:10px; margin-bottom:10px;">
+                <div class="form-field">
+                  <label for="nc-designation">Code catalogue *</label>
+                  <input id="nc-designation" class="input mono" type="text" placeholder="Ex: M101, NGC 7000">
+                </div>
+                <div class="form-field">
+                  <label for="nc-nom">Nom commun *</label>
+                  <input id="nc-nom" class="input" type="text" placeholder="Ex: Galaxie du Moulinet">
+                </div>
+                <div class="form-field">
+                  <label for="nc-type">Catégorie *</label>
+                  <select id="nc-type" class="select">
+                    <option value="GALAXIE">Galaxie</option>
+                    <option value="NEBULEUSE">Nébuleuse</option>
+                    <option value="AMAS">Amas d'étoiles</option>
+                    <option value="PLANETE">Planète</option>
+                    <option value="AUTRE">Autre</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="nc-constellation">Constellation</label>
+                  <input id="nc-constellation" class="input" type="text" placeholder="Ex: Grande Ourse">
+                </div>
+                <div class="form-field">
+                  <label for="nc-ra">RA de référence *</label>
+                  <input id="nc-ra" class="input mono" type="text" placeholder="14h 03m 12s">
+                </div>
+                <div class="form-field">
+                  <label for="nc-dec">DEC de référence *</label>
+                  <input id="nc-dec" class="input mono" type="text" placeholder="+54° 20' 57&quot;">
+                </div>
+              </div>
+              <button id="btn-create-corps" class="btn btn-primary btn-sm" type="button">✓ Créer et sélectionner</button>
+            </div>
+
+            <div class="form-field">
+              <label for="obs-ra">Ascension droite (RA) *</label>
+              <input id="obs-ra" class="input mono" type="text" required placeholder="00h 42m 44s">
+            </div>
+            <div class="form-field">
+              <label for="obs-dec">Déclinaison (DEC) *</label>
+              <input id="obs-dec" class="input mono" type="text" required placeholder="+41° 16' 09&quot;">
+            </div>
+            <div class="form-field">
+              <label for="obs-expo">Temps d'exposition (sec) *</label>
+              <input id="obs-expo" class="input mono" type="number" min="1" max="360000" required value="7200">
+            </div>
+            <div class="form-field">
+              <label for="obs-bortle">Indice Bortle (1 à 9) *</label>
+              <input id="obs-bortle" class="input mono" type="number" min="1" max="9" required value="4">
+            </div>
+            <div class="form-field">
+              <label for="obs-optique">Matériel optique *</label>
+              <input id="obs-optique" class="input" type="text" required placeholder="Ex: Lunette 80ED + ASI2600MC">
+            </div>
+            <div class="form-field">
+              <label for="obs-date">Date d'acquisition</label>
+              <input id="obs-date" class="input mono" type="date" required>
+            </div>
+
+            <div class="form-field" style="grid-column: 1 / -1;">
+              <label for="obs-photo-file">Importer votre astrophotographie (JPG, PNG, WEBP)</label>
+              <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                <input id="obs-photo-file" class="input" type="file" accept="image/jpeg,image/png,image/webp" style="flex:1;">
+                <img id="obs-photo-preview" src="" alt="Aperçu" style="display:none; width:72px; height:54px; object-fit:cover; border-radius:8px; border:1px solid var(--border-subtle);">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field" style="margin-bottom: 16px;">
+            <label for="obs-notes">Notes techniques (calibration, autoguidage, filtres)</label>
+            <textarea id="obs-notes" class="textarea" placeholder="Darks, Flats, Bias, RMS guidage..."></textarea>
+          </div>
+
+          <div class="filter-group" style="justify-content: flex-end;">
+            <button id="btn-reset-form" class="btn btn-ghost" type="button">Annuler</button>
+            <button id="btn-save-draft" class="btn btn-ghost" type="submit" data-statut="BROUILLON">💾 Enregistrer en Brouillon</button>
+            <button id="btn-save-submit" class="btn btn-primary" type="button">🚀 Créer &amp; Soumettre</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modale Détail / Actions sur une photo -->
+    <div id="acq-detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card">
+        <div class="panel-header">
+          <h2 id="acq-detail-title" class="panel-title">Détail de la photo</h2>
+          <button id="acq-detail-close" class="btn btn-ghost btn-sm" type="button">Fermer ✕</button>
+        </div>
+        <div id="acq-detail-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js?v=4"></script>
+  <script src="js/layout.js?v=4"></script>
+  <script src="js/acquisitions.js?v=4"></script>
+</body>
+</html>

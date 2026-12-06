@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AstroTrack — Console de Validation</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="page-root">
+    <section class="panel" style="margin-bottom: 20px; border-color: var(--border-accent);">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+          <h2 class="panel-title">Règles métier scientifiques actives (simulées dans <code>EvaluationDAO</code>)</h2>
+          <p style="color: var(--text-secondary); font-size: 13px; margin-top: 4px;">
+            1. Auto-évaluation strictement interdite (<span class="mono">HTTP 403</span>) ·
+            2. Certification <strong>VALIDEE</strong> conditionnée à <strong>≥ 2 évaluations</strong> et <strong>moyenne ≥ 70/100</strong> (<span class="mono">HTTP 400</span> sinon).
+          </p>
+        </div>
+        <span id="validation-role-banner" class="mono" style="font-size: 12px;"></span>
+      </div>
+    </section>
+
+    <section id="validation-list" style="display: flex; flex-direction: column; gap: 20px;"></section>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/validation.js"></script>
+</body>
+</html>
