@@ -25,7 +25,7 @@ AstroTrack est une plateforme qui met en relation des Astronomes Amateurs et des
         ├── backend/
         │   ├── app.py
         │   ├── requirements.txt
-        │   ├── media/photos/
+        │   ├── media/photos/photos.zip
         │   ├── models/
         │   ├── dao/
         │   └── tests/
@@ -81,6 +81,13 @@ PGPASSWORD=astro_app_dev_pwd
 ```
 
 ### Installation des dépendances & démarrage du serveur
+
+### Médias (photos)
+Décompressez l'archive `photos.zip` dans `astrotrack/Site/backend/media/photos/` avant de lancer le serveur :
+```bash
+unzip astrotrack/Site/backend/media/photos.zip -d astrotrack/Site/backend/media/photos/
+```
+
 ```bash
 python -m pip install -r astrotrack/Site/backend/requirements.txt
 python -m uvicorn app:app --app-dir astrotrack/Site/backend --host 127.0.0.1 --port 8000
