@@ -8,8 +8,6 @@ AstroTrack est une plateforme qui met en relation des Astronomes Amateurs et des
 
 ```text
 .
-├── .env.example
-├── .gitignore
 ├── README.md
 └── astrotrack/
     ├── sql/
