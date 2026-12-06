@@ -118,6 +118,11 @@ L'interface permet de basculer directement d'un profil à l'autre (sélecteur de
 
 ---
 
-## 5. Mention sur l'utilisation d'outils d'IA
+## 5. Membres du groupe
+- **Ulysse CLOUZEAU**
+- **Noé IMBERT**
+
+---
+## 6. Mention sur l'utilisation d'outils d'IA
 
 Une assistance par IA a été utilisée pour développer l'interface web (HTML/CSS/JS) et la mise en place des routes FastAPI. La conception de la base de données (MCD/MLD 3FN), les scripts SQL (`01` à `07`), la politique de sécurité (rôles, `NOINHERIT`, RLS) ainsi que les requêtes SQL présentes dans la couche DAO ont été conçus, revus et testés par les membres du groupe.
